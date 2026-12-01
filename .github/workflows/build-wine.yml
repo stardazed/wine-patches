@@ -31,7 +31,7 @@ on:
       configure_flags:
         description: "Extra ./configure flags"
         required: false
-        default: "--without-oss --disable-winemenubuilder --disable-tests"
+        default: "--with-wayland --without-oss --disable-winemenubuilder --disable-tests"
       runner:
         description: "Build OS. Older = runs on older distros (glibc), newer = newer mingw"
         type: choice
@@ -79,7 +79,7 @@ jobs:
             libusb-1.0-0-dev libsdl2-dev libgnutls28-dev libunwind-dev libdbus-1-dev \
             libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libcups2-dev libsane-dev \
             libv4l-dev libpcap-dev libkrb5-dev libcap2-dev libgphoto2-dev libopenal-dev \
-            libsystemd-dev libxml2-dev libxslt1-dev libpcsclite-dev
+            libsystemd-dev libxml2-dev libxslt1-dev libpcsclite-dev libxkbregistry-dev
 
       - name: Download Wine ${{ env.WINE_VERSION }} source
         run: |
