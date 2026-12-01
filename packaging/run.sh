@@ -42,6 +42,10 @@ export PATH="$tool_dir/bin:$PATH"
 export WINEPREFIX="$STEAM_COMPAT_DATA_PATH/pfx"
 mkdir -p "$WINEPREFIX"
 
+if truthy "$PROTON_ENABLE_WAYLAND" || truthy "$PROTON_USE_WAYLAND"; then
+    unset DISPLAY
+fi
+
 setup_logging() {
     if truthy "$PROTON_LOG"; then
         export WINEDEBUG="${WINEDEBUG:-+timestamp,+pid,+tid,+seh,+unwind,+threadname,+debugstr,+loaddll,+mscoree}"
