@@ -32,6 +32,7 @@ Apply in this order from the top of the source tree: `for f in patches/11.19/*.p
 | 0001-dxcore | `IsPropertySupported` reports what `GetProperty`/`GetPropertySize` actually support (was: always FALSE, a stub that gave a false answer) | ... |
 | 0002-dxcore | `IsDetachable` (property 13) as a semi-stub: FIXME + FALSE, same convention as the existing `IsHardware`/`DedicatedSystemMemory` | removes the need for patch_libxpuinfo.py |
 | 0003-dxcore-tests | tests for the above; `todo_wine` documents that `IsIntegrated` is still missing | ... |
+| winewayland-0001 | server-side window decorations for the native Wayland driver (ported from GE-Proton 0086, binds `xdg-decoration` v1 and v2) | `WAYLANDDRV_SSD=0` disables it. GNOME/Mutter has no SSD, so Wine keeps its own frame there. |
 
 `IsIntegrated` (12) is intentionally NOT implemented because wined3d does not expose the adapter type (Vulkan deviceType is not captured), so any value would be a guess. Adobe's LibXPUInfo tolerates its absence.
 
